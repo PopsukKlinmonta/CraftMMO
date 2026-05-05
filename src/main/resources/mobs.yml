@@ -1,0 +1,163 @@
+# =================================================================
+# CraftMMO — Mob Templates
+# =================================================================
+#
+# Auto-imported into SQLite (table: mob_templates) on every server
+# start and on /mmo reload.
+#
+# Field reference:
+#   entity-type    : Any vanilla EntityType (ZOMBIE, SKELETON, SPIDER,
+#                    HUSK, DROWNED, WITHER_SKELETON, IRON_GOLEM,
+#                    PIGLIN, ENDERMAN, BLAZE, etc.)
+#   level          : MMO level shown in the name tag.
+#   health         : Max HP of the mob.
+#   damage         : Flat damage dealt to players (overrides vanilla).
+#   defense        : Flat damage reduction applied to incoming attacks.
+#   xp-reward      : MMO XP given to the killer.
+#   emerald-reward : Physical emerald drops (auto-converted to blocks
+#                    when >=64).
+#   helmet         : (optional) vanilla Material name to put on the
+#                    mob's head as visual identifier (no resource pack
+#                    required).
+#   helmet-cmd     : (optional) custom-model-data for the helmet.
+#
+# Spawn the mob in-game with:
+#   /mmo mob spawn <id>
+# =================================================================
+
+mobs:
+
+  # ---------------- LV 1-5 NEWBIE ZONE ----------------
+
+  goblin:
+    name: "Goblin"
+    entity-type: ZOMBIE
+    level: 1
+    health: 20
+    damage: 3
+    defense: 0
+    xp-reward: 10
+    emerald-reward: 2
+    helmet: LEATHER_HELMET
+
+  forest_wolf:
+    name: "Forest Wolf"
+    entity-type: WOLF
+    level: 3
+    health: 30
+    damage: 4
+    defense: 1
+    xp-reward: 15
+    emerald-reward: 3
+
+  giant_spider:
+    name: "Giant Spider"
+    entity-type: SPIDER
+    level: 5
+    health: 45
+    damage: 6
+    defense: 2
+    xp-reward: 22
+    emerald-reward: 5
+
+  # ---------------- LV 10-20 INTERMEDIATE ----------------
+
+  bandit:
+    name: "Bandit"
+    entity-type: ZOMBIE
+    level: 12
+    health: 80
+    damage: 10
+    defense: 4
+    xp-reward: 50
+    emerald-reward: 12
+    helmet: IRON_HELMET
+
+  bone_archer:
+    name: "Bone Archer"
+    entity-type: SKELETON
+    level: 15
+    health: 90
+    damage: 12
+    defense: 3
+    xp-reward: 65
+    emerald-reward: 16
+
+  cave_troll:
+    name: "Cave Troll"
+    entity-type: HUSK
+    level: 20
+    health: 180
+    damage: 18
+    defense: 8
+    xp-reward: 110
+    emerald-reward: 30
+    helmet: DIAMOND_HELMET
+
+  # ---------------- LV 30-50 ADVANCED ----------------
+
+  dark_knight:
+    name: "Dark Knight"
+    entity-type: WITHER_SKELETON
+    level: 35
+    health: 350
+    damage: 28
+    defense: 14
+    xp-reward: 250
+    emerald-reward: 70
+    helmet: NETHERITE_HELMET
+
+  swamp_witch:
+    name: "Swamp Witch"
+    entity-type: WITCH
+    level: 40
+    health: 320
+    damage: 35
+    defense: 10
+    xp-reward: 320
+    emerald-reward: 90
+
+  iron_sentinel:
+    name: "Iron Sentinel"
+    entity-type: IRON_GOLEM
+    level: 50
+    health: 800
+    damage: 45
+    defense: 25
+    xp-reward: 600
+    emerald-reward: 150
+
+  # ---------------- LV 70+ ENDGAME ----------------
+
+  void_walker:
+    name: "Void Walker"
+    entity-type: ENDERMAN
+    level: 70
+    health: 1500
+    damage: 75
+    defense: 35
+    xp-reward: 1500
+    emerald-reward: 350
+
+  inferno_lord:
+    name: "Inferno Lord"
+    entity-type: BLAZE
+    level: 85
+    health: 2500
+    damage: 100
+    defense: 45
+    xp-reward: 2800
+    emerald-reward: 600
+
+  # ---------------- BOSS ----------------
+
+  ancient_dragon:
+    name: "Ancient Dragon"
+    entity-type: WITHER_SKELETON
+    level: 100
+    health: 8000
+    damage: 180
+    defense: 80
+    xp-reward: 12000
+    emerald-reward: 2500
+    helmet: DRAGON_HEAD

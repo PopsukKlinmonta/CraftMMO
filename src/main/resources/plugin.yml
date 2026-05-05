@@ -1,0 +1,30 @@
+name: CraftMMO
+version: ${project.version}
+main: com.craftenterprise.mmo.CraftMMOPlugin
+api-version: '1.21'
+folia-supported: true
+authors: [CraftEnterprise]
+description: WynnCraft-style MMORPG (classes, items, mobs, regions, currency)
+load: STARTUP
+softdepend: []
+
+libraries:
+  - org.xerial:sqlite-jdbc:3.50.1.0
+  - com.zaxxer:HikariCP:5.1.0
+
+commands:
+  mmo:
+    description: CraftMMO root command
+    aliases: [craftmmo, mmocmd]
+    usage: /mmo help
+    permission: craftmmo.use
+
+permissions:
+  craftmmo.use:
+    description: Basic player commands
+    default: true
+  craftmmo.admin:
+    description: Admin (item/mob/region) commands
+    default: op
+    children:
+      craftmmo.use: true

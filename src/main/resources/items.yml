@@ -1,0 +1,298 @@
+# =================================================================
+# CraftMMO — Item Templates
+# =================================================================
+#
+# This file is auto-imported into SQLite (table: item_templates) on every
+# server start and on /mmo reload. Edit it freely; admins do not need to
+# touch the database directly.
+#
+# Field reference:
+#   type       : WAND | SPEAR | BOW | DAGGER | RELIK
+#                HELMET | CHESTPLATE | LEGGINGS | BOOTS | ACCESSORY
+#   rarity     : NORMAL | UNIQUE | RARE | LEGENDARY | FABLED | MYTHIC | SET
+#   material   : Any vanilla Material name (e.g. WOODEN_SWORD, IRON_HELMET).
+#                Weapons use vanilla items because we do not ship a resource pack.
+#   custom-model-data : Integer for resource-pack overrides (0 = ignore).
+#   min-level  : Required player level to equip.
+#   base       : Flat base stats. Weapons use damage-min / damage-max.
+#                Armor uses defense and health.
+#   requirements : Stat-point gates (str, dex, int, def, agi).
+#   identifications : Rolled bonuses. Each entry can be either:
+#       SHORT FORM   :  XP_BONUS: 5            (fixed value)
+#       RANGE FORM   :  XP_BONUS: [3, 7]       (rolled between 3 and 7)
+#       LONG FORM    :  XP_BONUS:
+#                        min: 3
+#                        max: 7
+#     Valid identification names (see ItemEnums.Identification):
+#       HEALTH_REGEN_RAW, MANA_REGEN, HEALTH_BONUS,
+#       LIFE_STEAL, MANA_STEAL,
+#       XP_BONUS, LOOT_BONUS, WALK_SPEED,
+#       DAMAGE_BONUS, SPELL_DAMAGE,
+#       THORNS, REFLECTION
+# =================================================================
+
+items:
+
+  # ---------------- STARTER WEAPONS (Lv 1) ----------------
+
+  oak_spear:
+    name: "Oak Wood Spear"
+    type: SPEAR
+    rarity: NORMAL
+    material: WOODEN_SHOVEL
+    min-level: 1
+    base:
+      damage-min: 3
+      damage-max: 5
+    identifications:
+      XP_BONUS: [2, 5]
+
+  apprentice_wand:
+    name: "Apprentice Wand"
+    type: WAND
+    rarity: NORMAL
+    material: STICK
+    min-level: 1
+    base:
+      damage-min: 2
+      damage-max: 4
+    identifications:
+      MANA_REGEN: [1, 2]
+      SPELL_DAMAGE: [3, 6]
+
+  short_bow:
+    name: "Short Bow"
+    type: BOW
+    rarity: NORMAL
+    material: BOW
+    min-level: 1
+    base:
+      damage-min: 4
+      damage-max: 6
+    identifications:
+      DAMAGE_BONUS: [2, 4]
+
+  rusty_dagger:
+    name: "Rusty Dagger"
+    type: DAGGER
+    rarity: NORMAL
+    material: WOODEN_SWORD
+    min-level: 1
+    base:
+      damage-min: 2
+      damage-max: 7
+    identifications:
+      WALK_SPEED: [2, 5]
+
+  bone_relik:
+    name: "Bone Relik"
+    type: RELIK
+    rarity: NORMAL
+    material: BONE
+    min-level: 1
+    base:
+      damage-min: 3
+      damage-max: 5
+    identifications:
+      HEALTH_REGEN_RAW: [1, 3]
+
+  # ---------------- UNIQUE TIER (Lv 10) ----------------
+
+  iron_pike:
+    name: "Iron Pike"
+    type: SPEAR
+    rarity: UNIQUE
+    material: IRON_SHOVEL
+    min-level: 10
+    base:
+      damage-min: 12
+      damage-max: 18
+    requirements:
+      str: 8
+    identifications:
+      DAMAGE_BONUS: [5, 10]
+      LIFE_STEAL: [2, 4]
+
+  flame_wand:
+    name: "Flame Wand"
+    type: WAND
+    rarity: UNIQUE
+    material: BLAZE_ROD
+    min-level: 12
+    base:
+      damage-min: 8
+      damage-max: 14
+    requirements:
+      int: 10
+    identifications:
+      SPELL_DAMAGE: [10, 18]
+      MANA_REGEN: [2, 4]
+
+  # ---------------- RARE TIER (Lv 25) ----------------
+
+  hunters_bow:
+    name: "Hunter's Bow"
+    type: BOW
+    rarity: RARE
+    material: BOW
+    custom-model-data: 1001
+    min-level: 25
+    base:
+      damage-min: 22
+      damage-max: 32
+    requirements:
+      dex: 20
+    identifications:
+      DAMAGE_BONUS: [12, 20]
+      LOOT_BONUS: [5, 10]
+      WALK_SPEED: [3, 6]
+
+  shadow_dagger:
+    name: "Shadow Dagger"
+    type: DAGGER
+    rarity: RARE
+    material: IRON_SWORD
+    min-level: 25
+    base:
+      damage-min: 14
+      damage-max: 36
+    requirements:
+      dex: 15
+      agi: 10
+    identifications:
+      WALK_SPEED: [8, 14]
+      LIFE_STEAL: [3, 6]
+
+  # ---------------- LEGENDARY (Lv 45) ----------------
+
+  thunder_relik:
+    name: "Thunder Relik"
+    type: RELIK
+    rarity: LEGENDARY
+    material: BLAZE_ROD
+    custom-model-data: 2001
+    min-level: 45
+    base:
+      damage-min: 35
+      damage-max: 55
+    requirements:
+      int: 25
+      dex: 15
+    identifications:
+      SPELL_DAMAGE: [20, 35]
+      MANA_STEAL: [3, 5]
+      THORNS: [8, 15]
+
+  # ---------------- FABLED (Lv 75) ----------------
+
+  dragonfang:
+    name: "Dragonfang"
+    type: SPEAR
+    rarity: FABLED
+    material: NETHERITE_SHOVEL
+    custom-model-data: 3001
+    min-level: 75
+    base:
+      damage-min: 80
+      damage-max: 120
+    requirements:
+      str: 50
+      def: 25
+    identifications:
+      DAMAGE_BONUS: [30, 50]
+      LIFE_STEAL: [10, 18]
+      HEALTH_BONUS: [200, 350]
+
+  # ---------------- MYTHIC (Lv 100) ----------------
+
+  galaxis:
+    name: "Galaxis"
+    type: WAND
+    rarity: MYTHIC
+    material: END_ROD
+    custom-model-data: 9001
+    min-level: 100
+    base:
+      damage-min: 100
+      damage-max: 200
+    requirements:
+      int: 80
+      def: 30
+    identifications:
+      SPELL_DAMAGE: [60, 100]
+      MANA_REGEN: [8, 14]
+      MANA_STEAL: [10, 20]
+      HEALTH_BONUS: [500, 900]
+
+  # ---------------- ARMOR ----------------
+
+  leather_cap:
+    name: "Leather Cap"
+    type: HELMET
+    rarity: NORMAL
+    material: LEATHER_HELMET
+    min-level: 1
+    base:
+      defense: 2
+      health: 10
+
+  iron_chestplate:
+    name: "Iron Chestplate"
+    type: CHESTPLATE
+    rarity: UNIQUE
+    material: IRON_CHESTPLATE
+    min-level: 15
+    base:
+      defense: 12
+      health: 60
+    requirements:
+      def: 8
+    identifications:
+      HEALTH_REGEN_RAW: [3, 6]
+      THORNS: [4, 8]
+
+  diamond_leggings:
+    name: "Diamond Greaves"
+    type: LEGGINGS
+    rarity: RARE
+    material: DIAMOND_LEGGINGS
+    min-level: 35
+    base:
+      defense: 22
+      health: 110
+    requirements:
+      def: 18
+    identifications:
+      HEALTH_BONUS: [80, 150]
+      WALK_SPEED: [4, 8]
+
+  netherite_boots:
+    name: "Voidwalker Boots"
+    type: BOOTS
+    rarity: LEGENDARY
+    material: NETHERITE_BOOTS
+    min-level: 60
+    base:
+      defense: 30
+      health: 150
+    requirements:
+      def: 25
+      agi: 15
+    identifications:
+      WALK_SPEED: [12, 20]
+      REFLECTION: [10, 18]
+      HEALTH_BONUS: [120, 220]
+
+  # ---------------- ACCESSORY ----------------
+
+  ring_of_focus:
+    name: "Ring of Focus"
+    type: ACCESSORY
+    rarity: RARE
+    material: GOLD_NUGGET
+    custom-model-data: 5001
+    min-level: 30
+    identifications:
+      MANA_REGEN: [3, 5]
+      SPELL_DAMAGE: [8, 14]
+      XP_BONUS: [5, 10]

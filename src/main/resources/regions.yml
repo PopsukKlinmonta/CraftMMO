@@ -1,0 +1,129 @@
+# =================================================================
+# CraftMMO — Regions
+# =================================================================
+#
+# Auto-imported into SQLite (table: regions) on every server start
+# and on /mmo reload.
+#
+# Each region is a cuboid bounded by min/max block coordinates. When
+# a player crosses a region boundary, the title/subtitle is shown
+# (configurable in config.yml: region.show-title-on-enter).
+#
+# Field reference:
+#   world      : World name (default: "world").
+#   min / max  : Cuboid bounds in block coordinates.
+#   min-level  : Recommended minimum player level (informational).
+#   max-level  : Recommended maximum player level.
+#   title      : MiniMessage formatted title shown on entry.
+#   subtitle   : MiniMessage formatted subtitle.
+#   music      : (optional) Resource-pack sound key for ambient music.
+#                Leave blank if you do not ship a resource pack.
+#
+# MiniMessage colour reference:
+#   <gold>, <yellow>, <green>, <aqua>, <light_purple>, <red>,
+#   <gray>, <dark_red>, <dark_purple>, <bold>, <italic>
+# =================================================================
+
+regions:
+
+  # ---------------- SAFE STARTING TOWN (Lv 1) ----------------
+
+  ragni:
+    world: world
+    min: { x: -200, y: 0,   z: -200 }
+    max: { x:  200, y: 256, z:  200 }
+    min-level: 1
+    max-level: 5
+    title:    "<gold><bold>Ragni</bold></gold>"
+    subtitle: "<gray>The First City</gray>"
+
+  # ---------------- LOW-LEVEL ZONES (Lv 1-15) ----------------
+
+  emerald_forest:
+    world: world
+    min: { x:  200, y: 0,   z: -300 }
+    max: { x:  800, y: 256, z:  300 }
+    min-level: 1
+    max-level: 10
+    title:    "<green><bold>Emerald Forest</bold></green>"
+    subtitle: "<gray>Lv. 1-10</gray>"
+
+  detlas:
+    world: world
+    min: { x:  800, y: 0,   z: -200 }
+    max: { x: 1200, y: 256, z:  200 }
+    min-level: 5
+    max-level: 15
+    title:    "<yellow><bold>Detlas</bold></yellow>"
+    subtitle: "<gray>The Trade Capital</gray>"
+
+  # ---------------- MID-LEVEL ZONES (Lv 15-40) ----------------
+
+  nesaak_tundra:
+    world: world
+    min: { x: -800, y: 0,   z:  200 }
+    max: { x: -200, y: 256, z:  800 }
+    min-level: 15
+    max-level: 30
+    title:    "<aqua><bold>Nesaak Tundra</bold></aqua>"
+    subtitle: "<gray>A frozen wasteland</gray>"
+
+  mesa_canyon:
+    world: world
+    min: { x: 1200, y: 0,   z: -800 }
+    max: { x: 2000, y: 256, z: -200 }
+    min-level: 25
+    max-level: 40
+    title:    "<red><bold>Mesa Canyon</bold></red>"
+    subtitle: "<gray>Beware of bandits</gray>"
+
+  # ---------------- HIGH-LEVEL ZONES (Lv 40-70) ----------------
+
+  sky_islands:
+    world: world
+    min: { x: -2000, y: 100, z: -2000 }
+    max: { x:  2000, y: 256, z:  2000 }
+    min-level: 40
+    max-level: 60
+    title:    "<light_purple><bold>Sky Islands</bold></light_purple>"
+    subtitle: "<gray>Where dreams take flight</gray>"
+
+  shadow_marsh:
+    world: world
+    min: { x: -1500, y: 0,   z: -1500 }
+    max: { x:  -800, y: 256, z:  -800 }
+    min-level: 50
+    max-level: 70
+    title:    "<dark_purple><bold>Shadow Marsh</bold></dark_purple>"
+    subtitle: "<gray>Lost souls wander here</gray>"
+
+  # ---------------- ENDGAME ZONES (Lv 70+) ----------------
+
+  molten_caves:
+    world: world
+    min: { x: 2000, y: 0,   z: 2000 }
+    max: { x: 3000, y: 80,  z: 3000 }
+    min-level: 70
+    max-level: 90
+    title:    "<red><bold>Molten Caves</bold></red>"
+    subtitle: "<dark_red>The earth burns</dark_red>"
+
+  void_realm:
+    world: world
+    min: { x: -3000, y: 0,   z: -3000 }
+    max: { x: -2000, y: 256, z: -2000 }
+    min-level: 90
+    max-level: 110
+    title:    "<dark_purple><bold>The Void Realm</bold></dark_purple>"
+    subtitle: "<gray>Reality bends here</gray>"
+
+  # ---------------- DUNGEON / BOSS ARENA ----------------
+
+  dragon_lair:
+    world: world
+    min: { x: 5000, y: 0,   z: 5000 }
+    max: { x: 5200, y: 256, z: 5200 }
+    min-level: 100
+    max-level: 110
+    title:    "<dark_red><bold>Ancient Dragon's Lair</bold></dark_red>"
+    subtitle: "<red>Turn back, fool</red>"

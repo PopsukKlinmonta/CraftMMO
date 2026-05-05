@@ -1,0 +1,48 @@
+# CraftMMO configuration
+storage:
+  # SQLite file relative to plugin data folder
+  file: data.db
+  pool-size: 6
+
+xp:
+  # base XP curve constants. Required XP per level = base + level^2*scale + level*linear
+  base: 50
+  scale: 10.0
+  linear: 100.0
+  max-level: 110
+
+levels:
+  skill-points-per-level: 2
+
+mob:
+  # Distance from a player at which a registered spawn point activates.
+  spawn-trigger-distance: 32
+  # Hard cap of CraftMMO mobs in the world.
+  max-active-per-region: 40
+  # Default cleanup distance.
+  cleanup-distance: 80
+
+combo:
+  decay-ms: 2500
+  patterns:
+    spell1: "L,R,L"
+    spell2: "R,L,R"
+    spell3: "R,R,R"
+    spell4: "R,L,L"
+  default-mana-cost:
+    spell1: 6
+    spell2: 4
+    spell3: 8
+    spell4: 10
+
+region:
+  ambient-music: false
+  show-title-on-enter: true
+
+currency:
+  # 1 EB = 64 EM, 1 LE = 64 EB = 4096 EM (WynnCraft-style)
+  emerald-block: 64
+  liquid-emerald: 4096
+
+ui:
+  prefix: "<gradient:#33ff77:#33ddff><b>CraftMMO</b></gradient> <gray>|</gray> "
